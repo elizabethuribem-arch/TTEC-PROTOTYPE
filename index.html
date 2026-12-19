@@ -1684,24 +1684,29 @@ html{overflow-x:clip}
 .award-box .cf-lead{margin-bottom:0}
 .modal .fbox,.modal .mbox{overscroll-behavior:contain}
 .modal .mx{z-index:3}
+.sheet-head,.sheet-body{display:contents}
 .sheet-grip{display:none}
 #cta .qz:has(> :only-child){grid-template-columns:1fr}
 #sheet #towers{padding:6px 34px 52px;scroll-padding-inline:34px}
 @media(min-width:901px){#sheet #towers{height:558px}}
 @media(max-width:900px){
  .modal{inset:var(--modal-top,0px) 0 auto;height:var(--modal-height,100dvh);align-items:end;overflow:hidden;padding-top:24px}
- .modal .fbox,.modal .mbox{width:100%;height:auto;max-height:100%;border-radius:28px 28px 0 0;
-   padding:40px max(20px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
-   transform:translateY(100%);scroll-padding-block:64px 32px}
+ .modal .fbox,.modal .mbox{display:flex;flex-direction:column;width:100%;height:auto;max-height:100%;border-radius:28px 28px 0 0;
+   padding:0;overflow:hidden;transform:translateY(100%)}
+ .sheet-head{display:block;position:relative;flex:0 0 60px}
+ .sheet-body{display:block;flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding-block:24px 32px;
+   padding:8px max(20px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+ .sheet-body.is-scrolled{-webkit-mask-image:linear-gradient(transparent,#000 18px);mask-image:linear-gradient(transparent,#000 18px)}
  .modal.open .fbox,.modal.open .mbox{transform:translateY(var(--sheet-drag,0px))}
  .modal.open [data-sheet-dragging]{transition:none}
- .sheet-grip{position:sticky;top:0;z-index:2;display:grid;place-items:start center;flex:none;width:64px;height:44px;
-   margin:-40px auto -4px;padding:12px 0 0;border:0;border-radius:12px;background:none;color:#fff;cursor:grab;touch-action:none}
+ .sheet-grip{position:absolute;top:0;left:50%;transform:translateX(-50%);display:grid;place-items:start center;width:64px;height:44px;
+   padding:12px 0 0;border:0;border-radius:12px;background:none;color:#fff;cursor:grab;touch-action:none}
  .sheet-grip::before{content:"";width:36px;height:4px;border-radius:4px;background:currentColor;opacity:.55}
  .sheet-grip:active{cursor:grabbing}
  .sheet-grip:focus-visible{outline-offset:-3px}
- .modal .mx{position:sticky;top:12px;right:auto;flex:none;margin:-20px 0 -24px auto;
+ .modal .mx{top:8px;right:max(20px,env(safe-area-inset-right));
    background:var(--navy);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+ .fbox h3,.qtop{padding-right:0}
  .qact{flex-wrap:wrap}
  .qlink{min-height:44px;display:inline-flex;align-items:center}
 }
@@ -2002,13 +2007,18 @@ const syncDialogViewport=()=>{if(!activeDialog||!window.visualViewport)return;
  activeDialog.style.setProperty('--modal-top',`${visualViewport.offsetTop}px`)};
 window.visualViewport?.addEventListener('resize',syncDialogViewport);
 window.visualViewport?.addEventListener('scroll',syncDialogViewport);
+const resetDialogScroll=dialog=>{
+ dialog.firstElementChild.scrollTop=0;
+ const body=dialog.querySelector('.sheet-body');
+ if(body){body.scrollTop=0;body.classList.remove('is-scrolled')}
+};
 const showDialog=(dialog,focus,trigger=document.activeElement)=>{
  if(activeDialog===dialog)return;
  if(activeDialog){activeDialog.inert=true;activeDialog.classList.remove('open')}
  else{dialogTrigger=trigger;bodyOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
   background=[...document.body.children].filter(el=>!el.matches('.modal,script,style')&&!el.inert);background.forEach(el=>el.inert=true)}
  activeDialog=dialog;dialog.inert=false;syncDialogViewport();dialog.classList.add('open');
- dialog.firstElementChild.scrollTop=0;focus.focus({preventScroll:true})};
+ resetDialogScroll(dialog);focus.focus({preventScroll:true})};
 const hideDialog=()=>{
  if(!activeDialog)return;
  activeDialog.inert=true;activeDialog.classList.remove('open');activeDialog=null;document.body.style.overflow=bodyOverflow;
@@ -2017,7 +2027,10 @@ const hideDialog=()=>{
 [$('cmodal'),$('modal'),$('awardModal')].forEach(dialog=>{
  const panel=dialog.firstElementChild,grip=document.createElement('button');
  grip.type='button';grip.className='sheet-grip';grip.setAttribute('aria-label','Close dialog (or swipe down)');
- panel.prepend(grip);
+ const header=document.createElement('div'),body=document.createElement('div'),close=panel.querySelector('.mx');
+ header.className='sheet-head';body.className='sheet-body';
+ header.append(grip,close);body.append(...panel.childNodes);panel.append(header,body);
+ body.addEventListener('scroll',()=>body.classList.toggle('is-scrolled',body.scrollTop>1),{passive:true});
  let drag=null,ignoreClick=false;
  const finish=()=>{
   drag=null;delete panel.dataset.sheetDragging;panel.style.removeProperty('--sheet-drag');
@@ -2089,7 +2102,7 @@ const QZ=[
  {k:'Channels',q:'Where do most of your customers reach out?',o:['Mostly phone and live support','Digital channels (chat, email, social, WhatsApp)','A mix of voice and digital omnichannel']},
  {k:'Operating model',q:'What level of hands-on involvement do you want?',o:['Tech tools and AI we manage in-house','Dedicated agents and managed CX operations','End-to-end transformation (strategy + AI + talent)']}];
 const RI={cap:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',omni:'<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 20l1.1-4.3A8.4 8.4 0 1 1 21 11.5z"/>',team:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5A4.5 4.5 0 0 1 7 14h4a4.5 4.5 0 0 1 4.5 4.5V20"/><circle cx="17" cy="9" r="2.6"/><path d="M17.5 14a4 4 0 0 1 4 4v2"/>'};
-const focusQuestion=()=>{modal.firstElementChild.scrollTop=0;const heading=$('mqt');heading.tabIndex=-1;heading.focus({preventScroll:true})};
+const focusQuestion=()=>{resetDialogScroll(modal);const heading=$('mqt');heading.tabIndex=-1;heading.focus({preventScroll:true})};
 const renderQ=()=>{
  if(qi>=4){$('mq').innerHTML=`<div class="mstep qres"><div class="qtop"><small>Your CX recommendation</small><div class="mbar"><u style="width:100%"></u></div></div>
   <div class="qrg"><div><h3 id="mqt">Flexible / Hybrid CX</h3><p class="qlead">Add capacity during seasonal spikes and keep support connected across voice and digital channels. A hybrid model lets your team stay involved while dedicated support helps cover peaks.</p>
