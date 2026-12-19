@@ -1176,7 +1176,6 @@ html{overflow-x:clip}
  background:linear-gradient(180deg,#fff 30%,#a9cfff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 #wyT .ln+br+.ln>span{transition-delay:.14s}
 .wy.lit #wyT .ln>span{transform:none}
-@media(max-width:1000px){.wy-stage{display:none}#wyT .ln>span{transform:none}}
 
 /* ===== round 6: case timer ===== */
 .csx-tm{display:flex;align-items:center;gap:12px;flex:1;margin:0 6px 0 10px}
@@ -1639,7 +1638,10 @@ html{overflow-x:clip}
 .modal .fbox,.modal .mbox{overscroll-behavior:contain}
 .modal .mx{z-index:3}
 #cta .qz:has(> :only-child){grid-template-columns:1fr}
-@media(max-width:1000px){
+#sheet #towers{padding:6px 34px 52px;scroll-padding-inline:34px}
+@media(min-width:901px){#sheet #towers{height:558px}}
+/* Keep phone choreography out of narrow desktop previews. */
+@media (max-width:760px), (max-width:1000px) and (pointer:coarse){
  .wy{--why-view:100svh;--why-hold:86svh;--why-title-top:max(92px,13svh);
    --why-title-size:clamp(30px,10vw,56px);--why-title-height:calc(2.1 * var(--why-title-size));
    --why-indent:40px;--why-progress:0;padding-top:0;overflow:visible;isolation:isolate}
@@ -1666,6 +1668,7 @@ html{overflow-x:clip}
    width:max-content;text-align:left;font-size:var(--why-title-size);transform:translateX(calc(-50% * (1 - var(--why-progress))))}
  #wyT .ln{position:relative;left:calc(50% * (1 - var(--why-progress)));
    translate:calc(-50% * (1 - var(--why-progress))) 0}
+ #wyT .ln>span{transform:none}
  .wy-main{margin-top:0;padding-left:var(--why-indent);opacity:clamp(0,calc((var(--why-progress) - .3) * 2.25),1)}
 }
 @media(max-width:760px){.wy{--why-indent:28px}}
@@ -1685,12 +1688,16 @@ html{overflow-x:clip}
  .mstep,.kcue .kl,.kcue .kh,.scue .hand,.scue i{animation:none}
  #wyT .ln>span{transform:none}
 }
-@media(max-width:1000px) and (prefers-reduced-motion:reduce){
- .wy-side,.wy-st{height:var(--why-view)}
- .wy-stage,.wy-st{position:relative}
- .wy-main{opacity:1}
+@media(prefers-reduced-motion:reduce){
+ .wy-stage{display:none}
+ .wy-main{margin-top:0}
+ @media (max-width:760px), (max-width:1000px) and (pointer:coarse){
+   .wy-side,.wy-st{height:var(--why-view)}
+   .wy-stage,.wy-st{position:relative}
+   .wy-stage{display:block}
+   .wy-main{opacity:1}
+ }
 }
-@media(min-width:1001px) and (prefers-reduced-motion:reduce){.wy-stage{display:none}.wy-main{margin-top:0}}
 </style>
 <div class="modal" id="awardModal" role="dialog" aria-modal="true" aria-labelledby="awardTitle" inert>
   <div class="fbox award-box">
@@ -1938,7 +1945,7 @@ const ARR2='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 
 /* WHY HOMEFORCE: hold the mobile opening composition, then settle the title as the image cards move away. */
 {const stg=$('wyStage'),sec=$('why'),T=$('wyT'),st=document.querySelector('.wy-st'),side=st.parentElement,blks=[$('wy1'),$('wy2')],ix=[...$('wyIx').children],fill=$('wyFill'),items=[...document.querySelectorAll('.wy .wf')],firstLine=T.querySelector('.ln');
- const mobileWhy=matchMedia('(max-width:1000px)'),motionWhy=matchMedia('(prefers-reduced-motion:reduce)');
+ const mobileWhy=matchMedia('(max-width:760px), (max-width:1000px) and (pointer:coarse)'),motionWhy=matchMedia('(prefers-reduced-motion:reduce)');
  const run=()=>{const r=sec.getBoundingClientRect();const mob=mobileWhy.matches,still=motionWhy.matches;
   if(!mob&&!still){const p=cl01(-r.top/(innerHeight*.6));T.style.transform='none';const tr=T.getBoundingClientRect();
    const dx=(innerWidth/2-tr.width*1.6/2)-tr.left;const cy=Math.max(r.top,0)+innerHeight/2,dy=(cy-tr.height*.8)-tr.top;const e=1-(1-p)*(1-p);
@@ -1951,7 +1958,7 @@ const ARR2='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
   let cur=0;blks.forEach((b,k)=>{if(b.getBoundingClientRect().top<mid)cur=k});ix.forEach((s,k)=>s.classList.toggle('cur',k===cur));
   const m=fill.parentElement.getBoundingClientRect();fill.style.height=Math.max(0,Math.min(m.height,mid-m.top))+'px'};
  let frame=0;const queue=()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;run()})};
- addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);motionWhy.addEventListener('change',queue);run()}
+ addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);mobileWhy.addEventListener('change',queue);motionWhy.addEventListener('change',queue);run()}
 
 /* BENTO: hover / focus / tap expands a card */
 {const bxs=[...document.querySelectorAll('.bx')];const act=b=>bxs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-expanded',on)});
