@@ -1684,6 +1684,7 @@ html{overflow-x:clip}
 .award-box .cf-lead{margin-bottom:0}
 .modal .fbox,.modal .mbox{overscroll-behavior:contain}
 .modal .mx{z-index:3}
+.sheet-grip{display:none}
 #cta .qz:has(> :only-child){grid-template-columns:1fr}
 #sheet #towers{padding:6px 34px 52px;scroll-padding-inline:34px}
 @media(min-width:901px){#sheet #towers{height:558px}}
@@ -1692,8 +1693,13 @@ html{overflow-x:clip}
  .modal .fbox,.modal .mbox{width:100%;height:auto;max-height:100%;border-radius:28px 28px 0 0;
    padding:40px max(20px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
    transform:translateY(100%);scroll-padding-block:64px 32px}
- .modal.open .fbox,.modal.open .mbox{transform:none}
- .modal .fbox::before,.modal .mbox::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:36px;height:4px;border-radius:4px;background:currentColor;opacity:.45}
+ .modal.open .fbox,.modal.open .mbox{transform:translateY(var(--sheet-drag,0px))}
+ .modal.open [data-sheet-dragging]{transition:none}
+ .sheet-grip{position:sticky;top:0;z-index:2;display:grid;place-items:start center;flex:none;width:64px;height:44px;
+   margin:-40px auto -4px;padding:12px 0 0;border:0;border-radius:12px;background:none;color:#fff;cursor:grab;touch-action:none}
+ .sheet-grip::before{content:"";width:36px;height:4px;border-radius:4px;background:currentColor;opacity:.55}
+ .sheet-grip:active{cursor:grabbing}
+ .sheet-grip:focus-visible{outline-offset:-3px}
  .modal .mx{position:sticky;top:12px;right:auto;flex:none;margin:-20px 0 -24px auto;
    background:var(--navy);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
  .qact{flex-wrap:wrap}
@@ -2007,6 +2013,39 @@ const hideDialog=()=>{
  if(!activeDialog)return;
  activeDialog.inert=true;activeDialog.classList.remove('open');activeDialog=null;document.body.style.overflow=bodyOverflow;
  background.forEach(el=>el.inert=false);background=[];dialogTrigger?.focus({preventScroll:true});dialogTrigger=null};
+/* A drag starts only on the grip, leaving the rest of the sheet free to scroll. */
+[$('cmodal'),$('modal'),$('awardModal')].forEach(dialog=>{
+ const panel=dialog.firstElementChild,grip=document.createElement('button');
+ grip.type='button';grip.className='sheet-grip';grip.setAttribute('aria-label','Close dialog (or swipe down)');
+ panel.prepend(grip);
+ let drag=null,ignoreClick=false;
+ const finish=()=>{
+  drag=null;delete panel.dataset.sheetDragging;panel.style.removeProperty('--sheet-drag');
+ };
+ grip.addEventListener('pointerdown',e=>{
+  if(activeDialog!==dialog||!e.isPrimary||e.button!==0)return;
+  ignoreClick=false;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,time:e.timeStamp};
+  panel.dataset.sheetDragging='';grip.setPointerCapture(e.pointerId);
+ });
+ grip.addEventListener('pointermove',e=>{
+  if(drag?.id!==e.pointerId)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(Math.hypot(dx,dy)>8)ignoreClick=true;
+  panel.style.setProperty('--sheet-drag',`${dy>Math.abs(dx)*.8?dy:0}px`);
+ });
+ grip.addEventListener('pointerup',e=>{
+  if(drag?.id!==e.pointerId)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y,elapsed=Math.max(1,e.timeStamp-drag.time);
+  const dismiss=dy>Math.abs(dx)*.8&&(dy>=72||(dy>=32&&dy/elapsed>=.55));
+  ignoreClick ||= Math.hypot(dx,dy)>8;
+  finish();if(dismiss&&activeDialog===dialog)hideDialog();
+ });
+ const cancel=e=>{if(drag?.id===e.pointerId){ignoreClick=true;finish()}};
+ grip.addEventListener('pointercancel',cancel);
+ grip.addEventListener('lostpointercapture',cancel);
+ grip.addEventListener('click',e=>{if((e.detail===0||!ignoreClick)&&activeDialog===dialog)hideDialog()});
+});
 addEventListener('keydown',e=>{
  if(!activeDialog)return;
  if(e.key==='Escape'){e.preventDefault();hideDialog();return}
