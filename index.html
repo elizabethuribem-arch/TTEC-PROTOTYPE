@@ -1662,6 +1662,15 @@ html{overflow-x:clip}
  #why #wyT .ln>span{transform:none;transition:none}
  #why .wy-main{margin-top:0;padding-left:var(--intro-indent);opacity:var(--intro-content)}
 }
+/* The entrance uses a separate translate so it can layer over the existing scroll transforms. */
+@media (prefers-reduced-motion:no-preference){
+ #why .wy-ph{transition:opacity .75s ease,translate .9s cubic-bezier(.16,.8,.24,1)}
+ #why:not(.lit) .wy-ph{opacity:0;translate:var(--entry-shift) 0}
+ #why .wy-ph:nth-of-type(1),#why .wy-ph:nth-of-type(4),#why .wy-ph:nth-of-type(5){--entry-shift:clamp(-560px,-42vw,-120px)}
+ #why .wy-ph:nth-of-type(2),#why .wy-ph:nth-of-type(3),#why .wy-ph:nth-of-type(6){--entry-shift:clamp(120px,42vw,560px)}
+ #why.lit .wy-ph:nth-of-type(3),#why.lit .wy-ph:nth-of-type(4){transition-delay:.09s}
+ #why.lit .wy-ph:nth-of-type(5),#why.lit .wy-ph:nth-of-type(6){transition-delay:.16s}
+}
 @media (max-width:760px) and (prefers-reduced-motion:no-preference){
  #why[data-why-mobile="scroll"] .wy-stage{position:sticky}
  #why[data-why-mobile="scroll"] .wy-side{height:calc(var(--intro-run) + var(--intro-top) + var(--intro-heading))}
@@ -1673,6 +1682,10 @@ html{overflow-x:clip}
    transform:translateX(calc(-50% * (1 - var(--intro-title))))!important}
  #why[data-why-mobile="scroll"] #wyT .ln{position:relative;left:calc(50% * (1 - var(--intro-title)));
    translate:calc(-50% * (1 - var(--intro-title))) 0!important}
+ #why[data-why-mobile="scroll"] #wyT .ln>span{
+   opacity:0;transform:translateY(105%);transition:transform .72s cubic-bezier(.16,.8,.24,1),opacity .58s ease}
+ #why[data-why-mobile="scroll"].wy-title-visible #wyT .ln>span{opacity:1;transform:none}
+ #why[data-why-mobile="scroll"].wy-title-visible #wyT .ln+br+.ln>span{transition-delay:.14s}
 }
 </style>
 <style>
@@ -2131,8 +2144,14 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 (() => {
  const section=document.getElementById('why');
  const side=section.querySelector('.wy-side'), titleTrack=side.querySelector('.wy-st');
+ const title=document.getElementById('wyT');
  const phone=matchMedia('(max-width:760px)'), reduced=matchMedia('(prefers-reduced-motion:reduce)');
  const animate=()=>phone.matches&&!reduced.matches;
+ const titleEntry=new IntersectionObserver(([entry])=>{
+  if(!animate())return;
+  if(entry.intersectionRatio>=.12)section.classList.add('wy-title-visible');
+  else if(entry.boundingClientRect.top>=(entry.rootBounds?.bottom??innerHeight))section.classList.remove('wy-title-visible');
+ },{threshold:[0,.12]});
  const props=['--intro-title','--intro-cards','--intro-fade','--intro-content'];
  const ramp=(value,start,end)=>{const p=Math.max(0,Math.min(1,(value-start)/(end-start)));return p*p*(3-2*p)};
  let frame=0;
@@ -2148,8 +2167,9 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
  const sync=()=>{
   if(phone.matches)section.dataset.whyMobile=animate()?'scroll':'reduced';
   else delete section.dataset.whyMobile;
-  if(animate()){addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);queue()}
+  if(animate()){titleEntry.observe(title);addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);queue()}
   else{removeEventListener('scroll',queue);removeEventListener('resize',queue);
+   titleEntry.disconnect();section.classList.remove('wy-title-visible');
    if(frame){cancelAnimationFrame(frame);frame=0}
    props.forEach(prop=>section.style.removeProperty(prop))}
  };
