@@ -1058,7 +1058,7 @@ h1 .ln:nth-child(2) span{transition-delay:.25s}h1 .ln:nth-child(3) span{transiti
 .wy-list b{display:block;font:600 16px var(--F);margin-bottom:3px}
 .wy-list li>span:last-child{font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.75)}
 .wf{transition:opacity .35s,filter .35s}
-@media(max-width:1000px){.wy-cards{grid-template-columns:1fr}.wy-c{min-height:300px}}
+@media(max-width:1000px){.wy-grid{grid-template-columns:1fr}.wy-st{position:static}.wy-main{margin-top:30px}.wy-cards{grid-template-columns:1fr}.wy-c{min-height:300px}#wyT{transform:none!important}}
 
 /* ===== round 3: bento expanding cards ===== */
 .bxr{display:flex;gap:16px;height:354px}
@@ -1176,6 +1176,7 @@ html{overflow-x:clip}
  background:linear-gradient(180deg,#fff 30%,#a9cfff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 #wyT .ln+br+.ln>span{transition-delay:.14s}
 .wy.lit #wyT .ln>span{transform:none}
+@media(max-width:1000px){.wy-stage{display:none}#wyT .ln>span{transform:none}}
 
 /* ===== round 6: case timer ===== */
 .csx-tm{display:flex;align-items:center;gap:12px;flex:1;margin:0 6px 0 10px}
@@ -1348,6 +1349,13 @@ html{overflow-x:clip}
  /* key benefits: less space above */
  .kb{margin-top:-40px}
  .kb-head{top:84px}
+ /* why: room above, title aligned left */
+ .wy{padding-top:var(--S)}
+ .wy-ix,.wy-arr{display:none}
+ .wy-st{display:block}
+ #wyT{text-align:left;width:auto}
+ #wyT .ln{translate:none!important}
+ .wy-main{margin-top:28px}
  /* why image cards: stacked, overlapping as you scroll */
  .wy-cards{display:block}
  .wy-c{position:sticky;top:calc(96px + var(--i,0) * 18px);min-height:340px;margin-bottom:22px;box-shadow:0 -14px 40px rgba(0,5,20,.55)}
@@ -1640,38 +1648,6 @@ html{overflow-x:clip}
 #cta .qz:has(> :only-child){grid-template-columns:1fr}
 #sheet #towers{padding:6px 34px 52px;scroll-padding-inline:34px}
 @media(min-width:901px){#sheet #towers{height:558px}}
-/* Keep phone choreography out of narrow desktop previews. */
-@media (max-width:760px), (max-width:1000px) and (pointer:coarse){
- .wy{--why-view:100svh;--why-hold:86svh;--why-title-top:max(92px,13svh);
-   --why-title-size:clamp(30px,10vw,56px);--why-title-height:calc(2.1 * var(--why-title-size));
-   --why-indent:40px;--why-progress:0;padding-top:0;overflow:visible;isolation:isolate}
- .wy-stage{display:block;height:var(--why-view);margin-bottom:calc(-1 * var(--why-view));overflow:hidden;
-   background:linear-gradient(165deg,var(--deep),#03162e 54%,var(--deep));opacity:clamp(0,calc((1 - var(--why-progress)) * 2.2),1)}
- .wy-stage .wy-glow{display:none}
- .wy-stage .wy-ph{left:var(--card-x);top:var(--card-y);width:clamp(96px,36vw,180px);aspect-ratio:1;
-   background:linear-gradient(145deg,var(--blue),var(--navy),var(--deep));filter:none;
-   opacity:.58;transform:translate(-50%,-50%) translateX(calc(var(--exit) * var(--why-progress))) rotate(var(--tilt))}
- .wy:not(.lit) .wy-stage .wy-ph{opacity:.58}
- .wy-ph:nth-of-type(1){--card-x:4%;--card-y:18%;--exit:-48vw;--tilt:25deg}
- .wy-ph:nth-of-type(2){--card-x:80%;--card-y:18%;--exit:58vw;--tilt:-16deg}
- .wy-ph:nth-of-type(3){--card-x:91%;--card-y:82%;--exit:45vw;--tilt:25deg}
- .wy-ph:nth-of-type(4){--card-x:2%;--card-y:82%;--exit:-48vw;--tilt:8deg}
- .wy-ph:nth-of-type(n+5){display:none}
- .wy-ph::after{background:linear-gradient(155deg,rgba(0,20,48,.22),rgba(0,37,81,.58) 55%,rgba(0,10,26,.94))}
- .wy-grid{grid-template-columns:1fr;row-gap:24px}
- .wy-side{height:calc(var(--why-hold) + var(--why-title-top) + var(--why-title-height))}
- /* At the end of the sticky range, the heading's box meets the next grid row. */
- .wy-st{position:sticky;top:0;height:calc(var(--why-title-top) + var(--why-title-height));display:block}
- .wy-ix,.wy-arr{display:none}
- #wyT{position:absolute;top:calc((var(--why-view) - var(--why-title-height)) * .5 * (1 - var(--why-progress)) + var(--why-title-top) * var(--why-progress));
-   left:calc(50% * (1 - var(--why-progress)) + var(--why-indent) * var(--why-progress));
-   width:max-content;text-align:left;font-size:var(--why-title-size);transform:translateX(calc(-50% * (1 - var(--why-progress))))}
- #wyT .ln{position:relative;left:calc(50% * (1 - var(--why-progress)));
-   translate:calc(-50% * (1 - var(--why-progress))) 0}
- #wyT .ln>span{transform:none}
- .wy-main{margin-top:0;padding-left:var(--why-indent);opacity:clamp(0,calc((var(--why-progress) - .3) * 2.25),1)}
-}
-@media(max-width:760px){.wy{--why-indent:28px}}
 @media(max-width:900px){
  .modal{inset:var(--modal-top,0px) 0 auto;height:var(--modal-height,100dvh);align-items:end;overflow:hidden;padding-top:24px}
  .modal .fbox,.modal .mbox{width:100%;height:auto;max-height:100%;border-radius:28px 28px 0 0;
@@ -1684,19 +1660,8 @@ html{overflow-x:clip}
  .qlink{min-height:44px;display:inline-flex;align-items:center}
 }
 @media(prefers-reduced-motion:reduce){
- .modal,.modal .fbox,.modal .mbox,.tw,.wy-ph,#wyT .ln>span,.btn,.btn::before,.btn i,.bx{transition-duration:0s;transition-delay:0s}
+ .modal,.modal .fbox,.modal .mbox,.tw,.btn,.btn::before,.btn i,.bx{transition-duration:0s;transition-delay:0s}
  .mstep,.kcue .kl,.kcue .kh,.scue .hand,.scue i{animation:none}
- #wyT .ln>span{transform:none}
-}
-@media(prefers-reduced-motion:reduce){
- .wy-stage{display:none}
- .wy-main{margin-top:0}
- @media (max-width:760px), (max-width:1000px) and (pointer:coarse){
-   .wy-side,.wy-st{height:var(--why-view)}
-   .wy-stage,.wy-st{position:relative}
-   .wy-stage{display:block}
-   .wy-main{opacity:1}
- }
 }
 </style>
 <div class="modal" id="awardModal" role="dialog" aria-modal="true" aria-labelledby="awardTitle" inert>
@@ -1943,22 +1908,17 @@ const ARR2='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
  addEventListener('resize',upd);setTimeout(upd,50);
  paint(0)}
 
-/* WHY HOMEFORCE: hold the mobile opening composition, then settle the title as the image cards move away. */
-{const stg=$('wyStage'),sec=$('why'),T=$('wyT'),st=document.querySelector('.wy-st'),side=st.parentElement,blks=[$('wy1'),$('wy2')],ix=[...$('wyIx').children],fill=$('wyFill'),items=[...document.querySelectorAll('.wy .wf')],firstLine=T.querySelector('.ln');
- const mobileWhy=matchMedia('(max-width:760px), (max-width:1000px) and (pointer:coarse)'),motionWhy=matchMedia('(prefers-reduced-motion:reduce)');
- const run=()=>{const r=sec.getBoundingClientRect();const mob=mobileWhy.matches,still=motionWhy.matches;
-  if(!mob&&!still){const p=cl01(-r.top/(innerHeight*.6));T.style.transform='none';const tr=T.getBoundingClientRect();
+/* WHY HOMEFORCE: the big title first fills the screen, then settles on the left; content away from the centre stays faded */
+{const stg=$('wyStage'),sec=$('why'),T=$('wyT'),st=document.querySelector('.wy-st'),blks=[$('wy1'),$('wy2')],ix=[...$('wyIx').children],fill=$('wyFill'),items=[...document.querySelectorAll('.wy .wf')];
+ const run=()=>{const r=sec.getBoundingClientRect();const mob=innerWidth<=1000;
+  if(!mob){const p=Math.max(0,Math.min(1,-r.top/(innerHeight*.6)));T.style.transform='none';const tr=T.getBoundingClientRect();
    const dx=(innerWidth/2-tr.width*1.6/2)-tr.left;const cy=Math.max(r.top,0)+innerHeight/2,dy=(cy-tr.height*.8)-tr.top;const e=1-(1-p)*(1-p);
-   T.style.transform=`translate(${(dx*(1-e)).toFixed(1)}px,${(dy*(1-e)).toFixed(1)}px) scale(${(1+.6*(1-e)).toFixed(3)})`;st.style.setProperty('--wo',e.toFixed(3));const off=(T.offsetWidth-firstLine.offsetWidth)/2*(1-e);firstLine.style.translate=`${off.toFixed(1)}px 0`;stg.style.setProperty('--p',p.toFixed(3));stg.style.setProperty('--e',e.toFixed(3))}
-  else{T.style.transform='';firstLine.style.translate='';
-   if(mob&&!still){const hold=Math.max(1,side.offsetHeight-st.offsetHeight);const p=cl01((-r.top-hold*.12)/(hold*.88));sec.style.setProperty('--why-progress',(p*p*(3-2*p)).toFixed(4))}
-   else sec.style.removeProperty('--why-progress')}
+   T.style.transform=`translate(${(dx*(1-e)).toFixed(1)}px,${(dy*(1-e)).toFixed(1)}px) scale(${(1+.6*(1-e)).toFixed(3)})`;st.style.setProperty('--wo',e.toFixed(3));{const L1=T.querySelector('.ln');if(L1){const off=(T.offsetWidth-L1.offsetWidth)/2*(1-e);L1.style.translate=`${off.toFixed(1)}px 0`}}stg.style.setProperty('--p',p.toFixed(3));stg.style.setProperty('--e',e.toFixed(3))}
   sec.classList.toggle('lit',r.top<innerHeight*.85);
-  const mid=innerHeight*.5;items.forEach(el=>{if(mob||still){el.style.opacity='';el.style.filter='';return}const b=el.getBoundingClientRect();const d=Math.abs((b.top+b.bottom)/2-mid)/(innerHeight*.55);const o=Math.max(.15,Math.min(1,1.25-d));el.style.opacity=o.toFixed(2);el.style.filter=o<.6?`blur(${((.6-o)*4).toFixed(1)}px)`:''});
+  const mid=innerHeight*.5;items.forEach(el=>{const b=el.getBoundingClientRect();const d=Math.abs((b.top+b.bottom)/2-mid)/(innerHeight*.55);const o=Math.max(.15,Math.min(1,1.25-d));el.style.opacity=o.toFixed(2);el.style.filter=o<.6?`blur(${((.6-o)*4).toFixed(1)}px)`:''});
   let cur=0;blks.forEach((b,k)=>{if(b.getBoundingClientRect().top<mid)cur=k});ix.forEach((s,k)=>s.classList.toggle('cur',k===cur));
   const m=fill.parentElement.getBoundingClientRect();fill.style.height=Math.max(0,Math.min(m.height,mid-m.top))+'px'};
- let frame=0;const queue=()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;run()})};
- addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);mobileWhy.addEventListener('change',queue);motionWhy.addEventListener('change',queue);run()}
+ addEventListener('scroll',run,{passive:true});addEventListener('resize',run);run()}
 
 /* BENTO: hover / focus / tap expands a card */
 {const bxs=[...document.querySelectorAll('.bx')];const act=b=>bxs.forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-expanded',on)});
