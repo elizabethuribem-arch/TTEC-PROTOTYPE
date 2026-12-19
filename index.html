@@ -1637,35 +1637,42 @@ html{overflow-x:clip}
 }
 </style>
 <style>
-/* The mobile intro opts in separately; the imported desktop rules stay unchanged. */
-@media (max-width:760px) and (prefers-reduced-motion:no-preference){
- #why[data-why-mobile]{--intro-view:100svh;--intro-run:84svh;--intro-top:max(84px,12svh);
+/* The opening composition is present even when scroll motion is unavailable. */
+@media (max-width:760px){
+ #why{--intro-view:100svh;--intro-run:84svh;--intro-top:max(84px,12svh);
    --intro-font:clamp(30px,10vw,48px);--intro-heading:calc(var(--intro-font) * 2.1);--intro-indent:28px;
-   --intro-title:0;--intro-cards:0;--intro-fade:1;--intro-content:0;
+   --intro-title:0;--intro-cards:0;--intro-fade:1;--intro-content:1;
    isolation:isolate;overflow:visible;padding-top:0}
- #why[data-why-mobile] .wy-stage{display:block;height:var(--intro-view);margin-bottom:calc(-1 * var(--intro-view));
+ #why .wy-stage{display:block;position:relative;height:var(--intro-view);margin-bottom:calc(-1 * var(--intro-view));
    overflow:hidden;background:linear-gradient(155deg,#03162e,var(--deep));opacity:var(--intro-fade)}
- #why[data-why-mobile] .wy-glow{display:none}
- #why[data-why-mobile] .wy-ph{left:var(--photo-x);top:var(--photo-y);width:clamp(86px,36vw,180px);aspect-ratio:1;
+ #why .wy-glow{display:none}
+ #why .wy-ph{left:var(--photo-x);top:var(--photo-y);width:clamp(86px,36vw,180px);aspect-ratio:1;
    background:var(--navy);filter:none;opacity:.65;
    transform:translate(-50%,-50%) translateX(calc(var(--photo-exit) * var(--intro-cards))) rotate(var(--photo-tilt))}
- #why[data-why-mobile] .wy-ph:nth-of-type(1){--photo-x:3%;--photo-y:18%;--photo-exit:-42vw;--photo-tilt:24deg}
- #why[data-why-mobile] .wy-ph:nth-of-type(2){--photo-x:80%;--photo-y:18%;--photo-exit:57vw;--photo-tilt:-16deg}
- #why[data-why-mobile] .wy-ph:nth-of-type(3){--photo-x:89%;--photo-y:82%;--photo-exit:45vw;--photo-tilt:24deg}
- #why[data-why-mobile] .wy-ph:nth-of-type(4){--photo-x:3%;--photo-y:82%;--photo-exit:-42vw;--photo-tilt:8deg}
- #why[data-why-mobile] .wy-ph:nth-of-type(n+5){display:none}
- #why[data-why-mobile] .wy-ph::after{background:linear-gradient(155deg,rgba(0,20,48,.2),var(--navy) 150%)}
- #why[data-why-mobile] .wy-grid{row-gap:24px}
- #why[data-why-mobile] .wy-side{height:calc(var(--intro-run) + var(--intro-top) + var(--intro-heading))}
- #why[data-why-mobile] .wy-st{position:sticky;top:0;height:calc(var(--intro-top) + var(--intro-heading))}
- #why[data-why-mobile] #wyT{position:absolute;
+ #why .wy-ph:nth-of-type(1){--photo-x:3%;--photo-y:18%;--photo-exit:-42vw;--photo-tilt:24deg}
+ #why .wy-ph:nth-of-type(2){--photo-x:80%;--photo-y:18%;--photo-exit:57vw;--photo-tilt:-16deg}
+ #why .wy-ph:nth-of-type(3){--photo-x:89%;--photo-y:82%;--photo-exit:45vw;--photo-tilt:24deg}
+ #why .wy-ph:nth-of-type(4){--photo-x:3%;--photo-y:82%;--photo-exit:-42vw;--photo-tilt:8deg}
+ #why .wy-ph:nth-of-type(n+5){display:none}
+ #why .wy-ph::after{background:linear-gradient(155deg,rgba(0,20,48,.2),var(--navy) 150%)}
+ #why .wy-grid{row-gap:24px}
+ #why .wy-side{height:var(--intro-view)}
+ #why .wy-st{position:relative;top:auto;height:100%;display:grid;place-items:center}
+ #why #wyT{text-align:center;font-size:var(--intro-font);width:auto}
+ #why #wyT .ln>span{transform:none;transition:none}
+ #why .wy-main{margin-top:0;padding-left:var(--intro-indent);opacity:var(--intro-content)}
+}
+@media (max-width:760px) and (prefers-reduced-motion:no-preference){
+ #why[data-why-mobile="scroll"] .wy-stage{position:sticky}
+ #why[data-why-mobile="scroll"] .wy-side{height:calc(var(--intro-run) + var(--intro-top) + var(--intro-heading))}
+ #why[data-why-mobile="scroll"] .wy-st{position:sticky;top:0;height:calc(var(--intro-top) + var(--intro-heading));display:block}
+ #why[data-why-mobile="scroll"] #wyT{position:absolute;text-align:left;
    top:calc((var(--intro-view) - var(--intro-heading)) * .5 * (1 - var(--intro-title)) + var(--intro-top) * var(--intro-title));
    left:calc(50% * (1 - var(--intro-title)) + var(--intro-indent) * var(--intro-title));
    width:max-content;font-size:var(--intro-font);
    transform:translateX(calc(-50% * (1 - var(--intro-title))))!important}
- #why[data-why-mobile] #wyT .ln{position:relative;left:calc(50% * (1 - var(--intro-title)));
+ #why[data-why-mobile="scroll"] #wyT .ln{position:relative;left:calc(50% * (1 - var(--intro-title)));
    translate:calc(-50% * (1 - var(--intro-title))) 0!important}
- #why[data-why-mobile] .wy-main{margin-top:0;padding-left:var(--intro-indent);opacity:var(--intro-content)}
 }
 </style>
 <style>
@@ -2071,13 +2078,14 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 (() => {
  const section=document.getElementById('why');
  const side=section.querySelector('.wy-side'), titleTrack=side.querySelector('.wy-st');
- const phone=matchMedia('(max-width:760px) and (prefers-reduced-motion:no-preference)');
+ const phone=matchMedia('(max-width:760px)'), reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ const animate=()=>phone.matches&&!reduced.matches;
  const props=['--intro-title','--intro-cards','--intro-fade','--intro-content'];
  const ramp=(value,start,end)=>{const p=Math.max(0,Math.min(1,(value-start)/(end-start)));return p*p*(3-2*p)};
  let frame=0;
  const render=()=>{
   frame=0;
-  if(!phone.matches)return;
+  if(!animate())return;
   const travel=Math.max(1,side.offsetHeight-titleTrack.offsetHeight);
   const p=Math.max(0,Math.min(1,-side.getBoundingClientRect().top/travel));
   const values=[ramp(p,.18,1),ramp(p,.1,.82),1-ramp(p,.43,.92),ramp(p,.57,.95)];
@@ -2085,13 +2093,14 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
  };
  const queue=()=>{if(!frame)frame=requestAnimationFrame(render)};
  const sync=()=>{
-  section.toggleAttribute('data-why-mobile',phone.matches);
-  if(phone.matches){addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);queue()}
+  if(phone.matches)section.dataset.whyMobile=animate()?'scroll':'reduced';
+  else delete section.dataset.whyMobile;
+  if(animate()){addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);queue()}
   else{removeEventListener('scroll',queue);removeEventListener('resize',queue);
    if(frame){cancelAnimationFrame(frame);frame=0}
    props.forEach(prop=>section.style.removeProperty(prop))}
  };
- phone.addEventListener('change',sync);sync();
+ phone.addEventListener('change',sync);reduced.addEventListener('change',sync);sync();
 })();
 </script>
 </body>
