@@ -1,0 +1,11 @@
+{
+  "title": "ttec-prototype",
+  "description": "Explora el modelo Homeforce, sus beneficios y KPI clave mediante contenido interactivo y animaciones optimizadas para ofrecer una experiencia clara en móviles y escritorio.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
