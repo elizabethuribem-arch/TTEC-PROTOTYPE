@@ -2205,6 +2205,30 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 }
 /* DS: the arrow circle is always accent blue with a white arrow; the hover fill always animates */
 .btn i,.btn:hover i{background:var(--blue)!important;color:#fff!important}
+@media(min-width:901px) and (max-height:860px){.hero-c .top>div:first-child{margin-top:calc((860px - 100vh) * -.45)}}
+
+/* ===== DS type scale (single source: Design System · Typography) ===== */
+:root{--fs-h1:clamp(33px,calc(20px + 3.333vw),68px);--fs-h2:clamp(30px,calc(20.3px + 2.476vw),56px);--fs-hl:clamp(30px,calc(24.8px + 1.333vw),44px);--fs-kpi:clamp(40px,calc(34px + 1.524vw),56px);
+ --fs-h3:26px;--fs-card:20px;--fs-lead:18px;--fs-body:16px;--fs-btn:16px;--fs-label:14px;--fs-eb:12px;--fs-cap:12px}
+#h1{font-size:var(--fs-h1)!important}
+#kbT,#sheet h2,.aw-head h2,.vid h2,.bh,#cta>h2{font-size:var(--fs-h2)!important;line-height:1.05!important}
+@media(min-width:901px){#wyT{font-size:var(--fs-h2)!important}}
+.figs h2,#csxL h3,.qz h2,.wy-blk h3{font-size:var(--fs-hl)!important;line-height:1.12!important}
+.tw strong{font-size:var(--fs-kpi)!important}
+.wy-c b,.bx b,#cfT,#cfDoneT,.fig small{font-size:var(--fs-h3)!important;line-height:1.15!important}
+.kbc .hd,.mc b,.wy-list b,#sheet .eyebrow,.play,.fig span,.roi b{font-size:var(--fs-card)!important;line-height:1.25!important}
+.lead,.cta-row p,.kb-head p,.qz p,.wy-lead,#csxL p,.roi p{font-size:var(--fs-lead)!important;line-height:1.5!important}
+.wy-c figcaption span,.wy-list span,.ac p,.bx-d,.kbc .tx>span:not(.hd),.mc span,.cf-done p,.cf-lead{font-size:var(--fs-body)!important}
+.tw b,.tw span,.bar .links a,.cf-g>label>span,.ft-cols a{font-size:var(--fs-label)!important}
+.btn{font-size:var(--fs-btn)!important}
+.kb-head small,.pill,.ac small,.csx-eb,.cth small,.wy-ix span,.kcue .kt,.wy-cue span{font-size:var(--fs-eb)!important}
+.cf-foot small,.bar .util{font-size:var(--fs-cap)!important}
+.ac-copy{font-size:var(--fs-body)!important}
+.cth>span{font-size:var(--fs-body)!important;line-height:1.25!important}
+.aw-head h2{max-width:780px!important}
+.bh{max-width:1000px!important;margin-left:auto!important;margin-right:auto!important}
+@media(max-width:900px){.fig small{font-size:var(--fs-card)!important}.fig span{font-size:var(--fs-body)!important}.bx b{font-size:var(--fs-card)!important}.bx-d{font-size:var(--fs-label)!important}.bx.on{min-height:360px!important}}
+.csx-all,.cover .note{font-size:var(--fs-label)!important}
 </style>
 </body>
 </html>
