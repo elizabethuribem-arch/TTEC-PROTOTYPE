@@ -1675,7 +1675,7 @@ html{overflow-x:clip}
  #why[data-why-mobile="scroll"] .wy-st{position:sticky;top:0;height:calc(var(--intro-top) + var(--intro-heading));display:block}
  #why[data-why-mobile="scroll"] #wyT{position:absolute;text-align:left;
    top:calc((var(--intro-view) - var(--intro-heading)) * .5 * (1 - var(--intro-title)) + var(--intro-top) * var(--intro-title));
-   left:calc(50% * (1 - var(--intro-title)) + var(--intro-indent) * var(--intro-title));
+   left:calc(50% * (1 - var(--intro-title)));
    width:max-content;font-size:var(--intro-font);
    transform:translateX(calc(-50% * (1 - var(--intro-title))))!important}
  #why[data-why-mobile="scroll"] #wyT .ln{position:relative;left:calc(50% * (1 - var(--intro-title)));
@@ -2145,7 +2145,7 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
  const title=document.getElementById('wyT');
  const phone=matchMedia('(max-width:900px)'), reduced=matchMedia('(prefers-reduced-motion:reduce)');
  const forceMobileMotion=new URLSearchParams(location.search).get('motion')==='on';
- const animate=()=>phone.matches&&(!reduced.matches||forceMobileMotion);
+ const animate=()=>phone.matches;
  const titleEntry=new IntersectionObserver(([entry])=>{
   if(!animate())return;
   if(entry.intersectionRatio>=.12)section.classList.add('wy-title-visible');
