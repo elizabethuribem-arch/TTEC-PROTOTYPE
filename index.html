@@ -1587,7 +1587,7 @@ html{overflow-x:clip}
 @media(min-width:901px){
  .scue{display:none!important}
  .kcue{flex-direction:column;gap:10px;padding:0;background:none;box-shadow:none;color:var(--navy);font:600 12px var(--F);letter-spacing:.18em;bottom:clamp(10px,1.8vh,18px);
-   opacity:min(1, max(0, (.14 - var(--kp,0)) * 12))}
+   opacity:min(1, max(0, (.96 - var(--kp,0)) * 20))}
  .kcue .mw{display:none}
  .kcue .kl{height:34px}
 }
@@ -1868,7 +1868,7 @@ const setStep=k=>{if(k===cur)return;cur=k;if(k<0){setDots(-1);typ.classList.remo
 
 const TOPS=[[0,188],[5,187],[10,172],[15,100],[20,65],[25,45],[30,34],[33,32]];
 const topAt=f=>{for(let i=1;i<TOPS.length;i++){const[a,ta]=TOPS[i-1],[b,tb]=TOPS[i];if(f<=b)return ta+(tb-ta)*(f-a)/(b-a)}return 32};
-const onKB=()=>{const r=kb.getBoundingClientRect();kbs.style.setProperty('--kup',(innerWidth<=900?Math.min(44,Math.max(0,r.top)):0)+'px');const p=cl(-r.top/(r.height-innerHeight));kbs.style.setProperty('--kp',p.toFixed(4));
+const kcueEl=document.querySelector('#kbs .kcue');const onKB=()=>{const r=kb.getBoundingClientRect();kbs.style.setProperty('--kup',(innerWidth<=900?Math.min(44,Math.max(0,r.top)):0)+'px');const p=cl(-r.top/(r.height-innerHeight));kbs.style.setProperty('--kp',p.toFixed(4));if(kcueEl)kcueEl.classList.toggle('on-screen',innerWidth>900&&p<.02);
  const fi=cl(p/OPEN)*(N-1);draw(Math.round(fi),cl((p-OPEN)/(FADE-OPEN)));
  const tp=topAt(fi);kbs.style.setProperty('--lift',((tp-32)*1.032).toFixed(1));kbs.style.setProperty('--z',((720-32)/(720-tp)).toFixed(4));
  const o=sm(cl(p/OPEN));
@@ -2198,6 +2198,11 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 @media(min-width:901px){#kbs .kcue{padding:10px 18px 12px;border-radius:18px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,37,81,.14)}}
 @media(min-width:1001px){.wy-arr{margin-left:0!important}}
 #why .wy-blk h3.wf{opacity:1!important;filter:none!important;color:#fff}
+ @media(min-width:901px){
+ #kbs .kcue{bottom:auto;top:calc(100% - 92px);transition:top .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1),background-color .5s,box-shadow .5s,color .5s,opacity .3s}
+ #kbs .kcue.on-screen{top:calc(var(--st,300px) + 170px * var(--ks,1));transform:translate(-50%,-50%);background-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:#fff}
+ #kbs .kcue.on-screen .kl{background:linear-gradient(transparent,#fff)}
+}
 </style>
 </body>
 </html>
