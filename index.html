@@ -654,7 +654,7 @@ h1 .ln:nth-child(2) span{transition-delay:.25s}h1 .ln:nth-child(3) span{transiti
       <div class="csx-l" id="csxL"></div>
       <div class="csx-r"><small class="csx-eb">EXPLORE MORE CASE STUDIES</small>
         <div class="csx-th" id="csxTh"></div>
-        <div class="csx-nav"><button type="button" class="cnav prev" id="csPrev" aria-label="Previous case study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="cnav" id="csNext" aria-label="Next case study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a href="#" class="csx-all">See all</a></div>
+        <div class="csx-nav"><button type="button" class="cnav prev" id="csPrev" aria-label="Previous case study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="cnav" id="csNext" aria-label="Next case study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="csx-all">See all</button></div>
       </div>
     </div>
 </div>
@@ -2091,7 +2091,7 @@ addEventListener('keydown',e=>{
 {const cm=$('cmodal'),f=$('cform'),body=$('cfBody'),done=$('cfDone'),err=$('cfErr');
  const open=trigger=>{body.hidden=false;done.hidden=true;err.textContent='';cm.setAttribute('aria-labelledby','cfT');showDialog(cm,$('cfX'),trigger)};
  const close=()=>{if(activeDialog===cm)hideDialog()};
- document.addEventListener('click',e=>{const a=e.target.closest('a.btn, .csx-all');if(!a||cm.contains(a))return;e.preventDefault();open(a)});
+ document.addEventListener('click',e=>{const a=e.target.closest('a.btn');if(!a||cm.contains(a))return;e.preventDefault();open(a)});
  $('cfX').addEventListener('click',close);$('cfClose').addEventListener('click',close);
  cm.addEventListener('click',e=>{if(e.target===cm)close()});
  f.addEventListener('submit',e=>{e.preventDefault();let bad=null;
@@ -2242,6 +2242,8 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
    color:#fff;font:600 12px var(--F);letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;opacity:calc(1 - var(--p,0) * 4)}
  #why .wy-cue i{display:block;width:1px;height:34px;background:linear-gradient(transparent,#fff);animation:cue 1.8s ease-in-out infinite;transform-origin:bottom}
 }
+.csx-all{all:unset;margin-left:auto;color:#fff;font:500 var(--fs-label) var(--F);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.csx-all:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
 </style>
 </body>
 </html>
