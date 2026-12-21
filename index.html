@@ -2195,7 +2195,13 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
  #why .wy-cue i{display:block;width:1px;height:34px;background:linear-gradient(transparent,#fff);animation:cue 1.8s ease-in-out infinite;transform-origin:bottom}
  #why[data-why-mobile="reduced"] .wy-cue{display:none}
 }
-@media(min-width:901px){#kbs .kcue{padding:10px 18px 12px;border-radius:18px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,37,81,.14)}}
+@media(min-width:901px){
+ #kbs .kcue{padding:10px 18px 12px;background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none!important;color:#fff!important;text-shadow:0 1px 10px rgba(0,10,26,.6)}
+ #kbs .kcue .kl{background:linear-gradient(transparent,#fff)!important}
+ #kbs .kcue::before{content:"";position:absolute;left:50%;top:50%;width:720px;height:300px;transform:translate(-50%,-40%);z-index:-1;pointer-events:none;
+   background:radial-gradient(closest-side,rgba(0,10,26,.85),rgba(0,10,26,.55) 50%,transparent);transition:opacity .5s}
+ #kbs .kcue.on-screen::before{opacity:0}
+}
 @media(min-width:1001px){.wy-arr{margin-left:0!important;margin-top:4px!important}}
 #why .wy-blk h3.wf{opacity:1!important;filter:none!important;color:#fff}
  @media(min-width:901px){
