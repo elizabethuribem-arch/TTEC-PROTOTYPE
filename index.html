@@ -2238,6 +2238,11 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 @media(min-width:1001px){.hero-c .hb{left:calc(50% - 50vw)!important;right:calc(50% - 50vw)!important}}
 .card-click{display:none!important}
 @media(min-width:901px){#h1{font-size:min(var(--fs-h1),4.7vw,7.6vh)!important}}
+@media(min-width:1001px){
+ #why .wy-cue{display:flex;position:absolute;left:50%;top:64%;bottom:auto;transform:translateX(-50%);z-index:3;flex-direction:column;align-items:center;gap:10px;
+   color:#fff;font:600 12px var(--F);letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;opacity:calc(1 - var(--p,0) * 4)}
+ #why .wy-cue i{display:block;width:1px;height:34px;background:linear-gradient(transparent,#fff);animation:cue 1.8s ease-in-out infinite;transform-origin:bottom}
+}
 </style>
 </body>
 </html>
